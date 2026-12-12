@@ -10,8 +10,8 @@ import {
     SafeAreaProvider,
 
 } from 'react-native-safe-area-context';
-import HomeTab from "./src/screens/main_tabs/tabs/home/HomeTab.tsx";
 import {GestureHandlerRootView} from "react-native-gesture-handler";
+import RootNavigation from "./src/navigation/RootNavigation.tsx";
 
 function App() {
     const isDarkMode = useColorScheme() === 'dark';
@@ -28,7 +28,7 @@ function App() {
 }
 
 function AppContent() {
-    return (<HomeTab/>);
+    return (<RootNavigation/>);
 }
 
 export default App;

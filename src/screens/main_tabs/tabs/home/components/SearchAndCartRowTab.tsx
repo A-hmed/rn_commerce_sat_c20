@@ -1,6 +1,7 @@
 import {Image, StyleSheet, TextInput, View} from "react-native";
+import {blue} from "../HomeTab.tsx";
 
-let blue = '#004182';
+
 export default function SearchAndCartRow() {
     return (
         <View style={styles.outerRow}>
