@@ -1,8 +1,8 @@
-import {createNativeStackNavigator, createNativeStackScreen} from '@react-navigation/native-stack';
+import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import React from "react";
-import LoginScreen from "../screens/login/LoginScreen.tsx";
-import MainTabsScreen from "../screens/main_tabs/MainTabsScreen.tsx";
 import {createStaticNavigation} from "@react-navigation/native";
+import LoginScreen from "../features/auth/screens/login/LoginScreen.tsx";
+import MainTabsScreen from "../features/commerce/screens/main_tabs/MainTabsScreen.tsx";
 
 export type RootStackParams = {
     Login: undefined;
@@ -10,7 +10,7 @@ export type RootStackParams = {
 }
 export default function RootNavigation() {
     const Stack = createNativeStackNavigator<RootStackParams>({
-        initialRouteName: 'Main',
+        initialRouteName: 'Login',
         screenOptions: {
             headerShown: false
         },

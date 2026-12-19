@@ -4,5 +4,6 @@ export const appColors = {
     primary: '#004182',
     primaryWithOpacity60: '#00418299',
     white: '#ffffff',
-    darkBlue: '#06004F'
+    darkBlue: '#06004F',
+    red: '#FF0000',
 }

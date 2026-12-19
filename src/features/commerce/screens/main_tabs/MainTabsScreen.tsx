@@ -1,7 +1,7 @@
 import {Image, ImageSourcePropType, View} from "react-native";
 import HomeTab from "./tabs/home/HomeTab.tsx";
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
-import {appColors} from "../../core/AppColors.ts";
+import {appColors} from "@/src/core/AppColors.ts";
 
 function TabIcon({focused, source}: { focused: boolean, source: ImageSourcePropType }) {
     return (<View style={{
@@ -31,16 +31,16 @@ export default function MainTabsScreen() {
         }
     }}>
         <Tab.Screen name={"Home"} component={HomeTab} options={{
-            tabBarIcon: ({focused}) => <TabIcon focused={focused} source={require("../../assets/ic_home.png")}/>
+            tabBarIcon: ({focused}) => <TabIcon focused={focused} source={require("@assets/ic_home.png")}/>
         }}/>
         <Tab.Screen name={"Categories"} component={HomeTab} options={{
-            tabBarIcon: ({focused}) => <TabIcon focused={focused} source={require("../../assets/ic_categories.png")}/>
+            tabBarIcon: ({focused}) => <TabIcon focused={focused} source={require("@assets/ic_categories.png")}/>
         }}/>
         <Tab.Screen name={"WishList"} component={HomeTab} options={{
-            tabBarIcon: ({focused}) => <TabIcon focused={focused} source={require("../../assets/ic_wishlist.png")}/>
+            tabBarIcon: ({focused}) => <TabIcon focused={focused} source={require("@assets/ic_wishlist.png")}/>
         }}/>
         <Tab.Screen name={"Profile"} component={HomeTab} options={{
-            tabBarIcon: ({focused}) => <TabIcon focused={focused} source={require("../../assets/ic_profile.png")}/>
+            tabBarIcon: ({focused}) => <TabIcon focused={focused} source={require("@assets/ic_profile.png")}/>
         }}/>
     </Tab.Navigator>)
 }

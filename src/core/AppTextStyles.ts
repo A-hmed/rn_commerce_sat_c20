@@ -15,4 +15,9 @@ export const appTextStyles = StyleSheet.create({
     },
     blueNormal14: {fontSize: 14, color: appColors.darkBlue},
     blueNormal11LineThrough: {fontSize: 11, color: appColors.darkBlue, textDecorationLine: 'line-through'},
+    blueSemiBold20: {fontSize: 20, color: appColors.primary, fontWeight: 'bold'},
+    whiteMedium18: {fontSize: 18, color: appColors.white},
+    redNormal12: {fontSize: 12, color: appColors.red},
+    whiteSemiBold24: {fontSize: 24, color: appColors.white, fontWeight: 'semibold'},
+    whiteLight16: {fontSize: 16, color: appColors.white, fontWeight: 'light'},
 })

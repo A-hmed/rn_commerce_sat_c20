@@ -1,18 +1,32 @@
 import {FlatList, Image, StyleSheet, Text, View} from "react-native";
-import {appTextStyles} from "../../../../../core/AppTextStyles.ts";
-import {Category, mockCategories} from "../../../../../api/model/CategoriesResponse.ts";
-import {mockProducts, Product} from "../../../../../api/model/ProductsResponse.ts";
-import {appColors} from "../../../../../core/AppColors.ts";
+import {appTextStyles} from "@/src/core/AppTextStyles.ts";
+import {mockProducts, Product} from "@/src/api/model/ProductsResponse.ts";
+import {appColors} from "@/src/core/AppColors.ts";
+import {Category} from "@/src/api/model/CategoriesResponse.ts";
+import {useEffect, useState} from "react";
+import {getCategories, getProducts} from "@/src/features/commerce/api/HomeApis.ts";
+
 
 
 export default function ProductsSection() {
+    const [products, setProducts] = useState<Product[]>([]);
+    const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        setLoading(true)
+        getProducts().then((loadedProducts) => {
+            setProducts(loadedProducts)
+        }).finally(() => {
+            setLoading(false)
+        })
+    }, [])
     return (
         <View style={styles.sectionContainer}>
             <View style={styles.titleRowContainer}>
                 <Text style={appTextStyles.blueMedium16}>Products</Text>
                 <Text style={appTextStyles.blueNormalUnderLine12}>View ALL</Text>
             </View>
-            <FlatList data={mockProducts}
+            <FlatList data={products}
                       showsHorizontalScrollIndicator={false}
                       keyExtractor={(item, index) => index.toString()}
                       renderItem={({item}) => <ProductItem product={item}/>}
@@ -25,7 +39,7 @@ function ProductItem({product}: { product: Product }) {
     return (<View style={styles.productContainer}>
 
         <Image source={{uri: product.imageCover}} style={styles.image}/>
-        <Image source={require("../../../../../assets/ic_wishlist.png")} style={{
+        <Image source={require("@assets/ic_wishlist.png")} style={{
             position: 'absolute',
             backgroundColor: appColors.white,
             right: 8,
@@ -48,9 +62,9 @@ function ProductItem({product}: { product: Product }) {
                 <Text>
                     Review ({product.ratingsAverage})
                 </Text>
-                <Image source={require("../../../../../assets/ic_star.png")}/>
+                <Image source={require("@assets/ic_star.png")}/>
                 <View style={{flex: 1}}></View>
-                <Image source={require("../../../../../assets/ic_plus_circle.png")}/>
+                <Image source={require("@assets/ic_plus_circle.png")}/>
 
             </View>
         </View>

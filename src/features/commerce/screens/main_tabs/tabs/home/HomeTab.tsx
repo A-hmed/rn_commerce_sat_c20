@@ -12,7 +12,7 @@ export default function HomeTab() {
         <SafeAreaView>
             <ScrollView>
                 <View>
-                    <Image style={{marginStart: 16}} source={require('../../../../assets/ic_route_small.png')}/>
+                    <Image style={{marginStart: 16}} source={require('@assets/ic_route_small.png')}/>
                     <SearchAndCartRow/>
                     <View style={{height: 16}}/>
                     <AdsCarosuelSection/>

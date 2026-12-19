@@ -1,16 +1,16 @@
 import {Image, StyleSheet, TextInput, View} from "react-native";
-import {blue} from "../HomeTab.tsx";
+import {appColors} from "@/src/core/AppColors.ts";
 
 
 export default function SearchAndCartRow() {
     return (
         <View style={styles.outerRow}>
             <View style={styles.searchContainer}>
-                <Image source={require('../../../../../assets/ic_search.png')}/>
+                <Image source={require('@assets/ic_search.png')}/>
                 <TextInput style={styles.textInput} placeholder={"What do you search for?"}
-                           placeholderTextColor={blue}/>
+                           placeholderTextColor={appColors.primary}/>
             </View>
-            <Image source={require('../../../../../assets/ic_cart.png')}/>
+            <Image source={require('@assets/ic_cart.png')}/>
         </View>
     );
 }
@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
     searchContainer: {
         flex: 1,
         flexDirection: 'row',
-        borderColor: blue,
+        borderColor: appColors.primary,
         borderWidth: 1,
         borderRadius: 24,
         alignItems: 'center',
@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
         paddingVertical: 8,
     },
     textInput: {
-        color: blue,
+        color: appColors.primary,
     },
 
 });

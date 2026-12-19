@@ -12,6 +12,7 @@ import {
 } from 'react-native-safe-area-context';
 import {GestureHandlerRootView} from "react-native-gesture-handler";
 import RootNavigation from "./src/navigation/RootNavigation.tsx";
+import Toast from "react-native-toast-message";
 
 function App() {
     const isDarkMode = useColorScheme() === 'dark';
@@ -28,7 +29,12 @@ function App() {
 }
 
 function AppContent() {
-    return (<RootNavigation/>);
+    return (
+        <>
+            <RootNavigation/>
+            <Toast/>
+        </>
+    );
 }
 
 export default App;
