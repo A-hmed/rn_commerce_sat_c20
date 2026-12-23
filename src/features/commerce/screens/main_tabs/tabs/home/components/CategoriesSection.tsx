@@ -1,17 +1,18 @@
-import {ActivityIndicator, FlatList, Image, StyleSheet, Text, View} from "react-native";
+import {FlatList, Image, StyleSheet, Text, View} from "react-native";
 import {useEffect, useState} from "react";
 import {getCategories} from "../../../../../api/HomeApis.ts";
 import {appTextStyles} from "@/src/core/AppTextStyles.ts";
 import {Category} from "@/src/api/model/CategoriesResponse.ts";
 
 
+import {CategoriesShimmer} from "@/src/features/commerce/screens/main_tabs/tabs/home/components/HomeShimmers.tsx";
+
 export default function CategoriesSection() {
     let categoryPairs: Category[][] = []
     const [categories, setCategories] = useState<Category[]>([]);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        setLoading(true)
         getCategories().then((loadedCategories) => {
             setCategories(loadedCategories)
         }).finally(() => {
@@ -28,7 +29,7 @@ export default function CategoriesSection() {
                 <Text style={appTextStyles.blueMedium16}>Categories</Text>
                 <Text style={appTextStyles.blueNormalUnderLine12}>View ALL</Text>
             </View>
-            {loading ? <ActivityIndicator/> : <FlatList data={categoryPairs}
+            {loading ? <CategoriesShimmer/> : <FlatList data={categoryPairs}
                                                         showsHorizontalScrollIndicator={false}
                                                         keyExtractor={(item, index) => index.toString()}
                                                         renderItem={({item}) => <View>

@@ -2,6 +2,10 @@ import {Image, ImageSourcePropType, View} from "react-native";
 import HomeTab from "./tabs/home/HomeTab.tsx";
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import {appColors} from "@/src/core/AppColors.ts";
+import {useEffect} from "react";
+import {useDispatch} from "react-redux";
+import {useAppDispatch} from "@/src/store/hooks.ts";
+import {getCartThunk} from "@/src/features/cart/slice/CartSlice.ts";
 
 function TabIcon({focused, source}: { focused: boolean, source: ImageSourcePropType }) {
     return (<View style={{
@@ -18,6 +22,11 @@ function TabIcon({focused, source}: { focused: boolean, source: ImageSourcePropT
 
 export default function MainTabsScreen() {
     const Tab = createBottomTabNavigator();
+    const dispatch = useAppDispatch();
+
+    useEffect(() => {
+        dispatch(getCartThunk())
+    });
 
     return (<Tab.Navigator initialRouteName="Home" screenOptions={{
         headerShown: false,

@@ -1,19 +1,18 @@
-import {FlatList, Image, StyleSheet, Text, View} from "react-native";
+import {FlatList, StyleSheet, Text, View} from "react-native";
 import {appTextStyles} from "@/src/core/AppTextStyles.ts";
-import {mockProducts, Product} from "@/src/api/model/ProductsResponse.ts";
-import {appColors} from "@/src/core/AppColors.ts";
-import {Category} from "@/src/api/model/CategoriesResponse.ts";
+import {Product} from "@/src/api/model/ProductsResponse.ts";
 import {useEffect, useState} from "react";
-import {getCategories, getProducts} from "@/src/features/commerce/api/HomeApis.ts";
+import {getProducts} from "@/src/features/commerce/api/HomeApis.ts";
+import {ProductItem} from "@/src/features/common/components/ProductCard.tsx";
 
 
+import {ProductsShimmer} from "@/src/features/commerce/screens/main_tabs/tabs/home/components/HomeShimmers.tsx";
 
 export default function ProductsSection() {
     const [products, setProducts] = useState<Product[]>([]);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        setLoading(true)
         getProducts().then((loadedProducts) => {
             setProducts(loadedProducts)
         }).finally(() => {
@@ -26,49 +25,13 @@ export default function ProductsSection() {
                 <Text style={appTextStyles.blueMedium16}>Products</Text>
                 <Text style={appTextStyles.blueNormalUnderLine12}>View ALL</Text>
             </View>
-            <FlatList data={products}
-                      showsHorizontalScrollIndicator={false}
-                      keyExtractor={(item, index) => index.toString()}
-                      renderItem={({item}) => <ProductItem product={item}/>}
-                      horizontal={true}/>
+            {loading ? <ProductsShimmer/> : <FlatList data={products}
+                                                        showsHorizontalScrollIndicator={false}
+                                                        keyExtractor={(item, index) => index.toString()}
+                                                        renderItem={({item}) => <ProductItem product={item}/>}
+                                                        horizontal={true}/>}
         </View>
     );
-}
-
-function ProductItem({product}: { product: Product }) {
-    return (<View style={styles.productContainer}>
-
-        <Image source={{uri: product.imageCover}} style={styles.image}/>
-        <Image source={require("@assets/ic_wishlist.png")} style={{
-            position: 'absolute',
-            backgroundColor: appColors.white,
-            right: 8,
-            top: 8,
-            tintColor: appColors.primary,
-            borderRadius: 8,
-            width: 16,
-            height: 16,
-            padding: 6,
-        }}/>
-        <View style={{padding: 12}}>
-            <Text style={{...appTextStyles.blueNormal14}}>{product.title} </Text>
-            <View style={styles.row}>
-                <Text style={appTextStyles.blueNormal14}>EGP {product.priceAfterDiscount ?? product.price} </Text>
-                {product.priceAfterDiscount &&
-                    <Text style={appTextStyles.blueNormal11LineThrough}> {product.price} </Text>}
-            </View>
-
-            <View style={styles.row}>
-                <Text>
-                    Review ({product.ratingsAverage})
-                </Text>
-                <Image source={require("@assets/ic_star.png")}/>
-                <View style={{flex: 1}}></View>
-                <Image source={require("@assets/ic_plus_circle.png")}/>
-
-            </View>
-        </View>
-    </View>)
 }
 
 const styles = StyleSheet.create({

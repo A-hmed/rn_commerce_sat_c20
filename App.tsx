@@ -13,18 +13,21 @@ import {
 import {GestureHandlerRootView} from "react-native-gesture-handler";
 import RootNavigation from "./src/navigation/RootNavigation.tsx";
 import Toast from "react-native-toast-message";
+import {Provider} from "react-redux";
+import {appStore} from "@/src/store/AppStore.ts";
 
 function App() {
     const isDarkMode = useColorScheme() === 'dark';
 
     return (
-        <GestureHandlerRootView>
-            <SafeAreaProvider>
-                <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'}/>
-                <AppContent/>
-            </SafeAreaProvider>
-        </GestureHandlerRootView>
-
+        <Provider store={appStore}>
+            <GestureHandlerRootView>
+                <SafeAreaProvider>
+                    <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'}/>
+                    <AppContent/>
+                </SafeAreaProvider>
+            </GestureHandlerRootView>
+        </Provider>
     );
 }
 

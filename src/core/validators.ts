@@ -18,3 +18,15 @@ export const validatePassword = (password: string): string | null => {
     }
     return null;
 };
+
+export const validateRequired = (value: string, label: string): string | null =>
+    value.trim().length === 0 ? `${label} cannot be empty` : null;
+
+export const validatePhone = (phone: string): string | null => {
+    if (phone.trim().length === 0) {
+        return "Phone number cannot be empty"
+    } else if (!/^01[0125]\d{8}$/.test(phone.trim())) {
+        return "Please enter a valid Egyptian mobile number"
+    }
+    return null;
+};

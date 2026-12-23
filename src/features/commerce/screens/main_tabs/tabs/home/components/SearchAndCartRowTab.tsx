@@ -1,8 +1,13 @@
-import {Image, StyleSheet, TextInput, View} from "react-native";
+import {Image, Pressable, StyleSheet, TextInput, View} from "react-native";
+import {useNavigation} from "@react-navigation/native";
+import {NativeStackNavigationProp} from "@react-navigation/native-stack";
+import {RootStackParams} from "@/src/navigation/RootNavigation.tsx";
 import {appColors} from "@/src/core/AppColors.ts";
 
 
 export default function SearchAndCartRow() {
+    const navigation = useNavigation<NativeStackNavigationProp<RootStackParams>>();
+
     return (
         <View style={styles.outerRow}>
             <View style={styles.searchContainer}>
@@ -10,7 +15,10 @@ export default function SearchAndCartRow() {
                 <TextInput style={styles.textInput} placeholder={"What do you search for?"}
                            placeholderTextColor={appColors.primary}/>
             </View>
-            <Image source={require('@assets/ic_cart.png')}/>
+            <Pressable onPress={() => navigation.navigate("Cart")} hitSlop={8}
+                       accessibilityRole="button" accessibilityLabel="Cart">
+                <Image source={require('@assets/ic_cart.png')}/>
+            </Pressable>
         </View>
     );
 }

@@ -7,6 +7,7 @@ export const appTextStyles = StyleSheet.create({
         color: appColors.primary,
         fontWeight: 'medium'
     },
+    blueMedium18: {fontSize: 18, color: appColors.darkBlue, fontWeight: '500'},
     blueNormalUnderLine12: {
         fontSize: 12,
         color: appColors.darkBlue,

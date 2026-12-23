@@ -1,4 +1,5 @@
 import axios, {InternalAxiosRequestConfig, AxiosResponse, AxiosError} from 'axios';
+import {tokenStorage} from "@/src/core/TokenStorage.ts";
 
 const apiClient = axios.create({
     baseURL: 'https://ecommerce.routemisr.com/api/v1/',
@@ -13,7 +14,11 @@ const formatJson = (data: unknown) => JSON.stringify(data, null, 2);
 if (__DEV__) {
     // 1. Request Interceptor
     apiClient.interceptors.request.use(
-        (config: InternalAxiosRequestConfig) => {
+       async (config: InternalAxiosRequestConfig) => {
+            const token = await tokenStorage.get()
+           if(token) {
+               config.headers.token = token;
+           }
             const method = config.method?.toUpperCase() || 'UNKNOWN';
             const fullUrl = `${config.baseURL || ''}${config.url || ''}`;
 
